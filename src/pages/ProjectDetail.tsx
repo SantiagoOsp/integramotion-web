@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, ArrowRight, FileText, Github } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Github } from 'lucide-react';
 
 import ImageBand from '../components/home/ImageBand';
 import Reveal from '../components/home/Reveal';
@@ -14,10 +14,16 @@ import CaseArchitecture from '../components/case/CaseArchitecture';
 import CaseLevels from '../components/case/CaseLevels';
 import CaseSchedule from '../components/case/CaseSchedule';
 import CaseResults from '../components/case/CaseResults';
+import CaseModules from '../components/case/CaseModules';
+import CaseTopics from '../components/case/CaseTopics';
+import CaseConclusions from '../components/case/CaseConclusions';
+import DocLink from '../components/case/DocLinks';
+import { VIDEO_URL, youtubeId } from '../data/video';
 import OrderFlow from '../components/tech/OrderFlow';
 import { getProjectBySlug } from '../data/projects';
 import { getCaseBySlug } from '../data/cases';
 import type { Project } from '../types/Project';
+import type { CaseMetric } from '../types/ProjectCase';
 
 import '../styles/home.css';
 import '../styles/tech.css';
@@ -39,22 +45,25 @@ export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProjectBySlug(slug) : undefined;
   const study = slug ? getCaseBySlug(slug) : undefined;
+  const videoId = youtubeId(VIDEO_URL);
 
   const nav = useMemo<CaseNavItem[]>(() => {
     const items: (CaseNavItem | false | undefined)[] = [
       { id: 'reto', label: 'El reto' },
       !!study?.work && { id: 'trabajo', label: 'Qué hicimos' },
       { id: 'arquitectura', label: 'Arquitectura' },
-      !!study?.video && { id: 'demostracion', label: 'Demostración' },
+      !!study?.video && !!videoId && { id: 'demostracion', label: 'Video' },
       !!study?.levels && { id: 'niveles', label: 'Pirámide ISA-95' },
       !!study?.showOrderFlow && { id: 'orden', label: 'Una orden' },
+      !!study?.modules && { id: 'modulos', label: 'Resultados por módulo' },
       !!study?.schedule && { id: 'cronograma', label: 'Cronograma' },
-      { id: 'resultados', label: 'Resultados' },
+      { id: 'resultados', label: 'Evaluación económica' },
       { id: 'alcance', label: 'Alcance' },
-      !!study?.documents && { id: 'documentos', label: 'Documentos' }
+      !!study?.documents && { id: 'documentos', label: 'Documentos' },
+      !!study?.conclusions && { id: 'conclusiones', label: 'Conclusiones' }
     ];
     return items.filter((item): item is CaseNavItem => Boolean(item));
-  }, [study]);
+  }, [study, videoId]);
 
   if (!project) {
     return (
@@ -113,35 +122,20 @@ export default function ProjectDetail() {
         </dl>
       </ImageBand>
 
-      {study && study.metrics.length > 0 && (
+      {study && (
         <section className="cs-metrics" aria-label="Resultados principales">
           <div className="container">
-            <ul className="cs-metrics__list">
-              {study.metrics.map((metric, index) => (
-                <Reveal as="li" key={metric.label} className="cs-metric" delay={index * 80}>
-                  <p className="cs-metric__label">{metric.label}</p>
-                  <p className="cs-metric__values">
-                    {metric.before && (
-                      <>
-                        <span className="cs-metric__before">
-                          <span className="v-visually-hidden">Hoy: </span>
-                          {metric.before}
-                        </span>
-                        <ArrowRight size={20} aria-hidden="true" className="cs-metric__arrow" />
-                      </>
-                    )}
-                    <span className="cs-metric__after">
-                      <span className="v-visually-hidden">Con la solución: </span>
-                      {metric.after}
-                    </span>
-                  </p>
-                  {metric.note && <p className="cs-metric__note">{metric.note}</p>}
-                </Reveal>
-              ))}
-            </ul>
-            <p className="cs-metrics__source">
-              Antes: la planta hoy. Después: la solución diseñada, con datos de simulación y del modelo de la oferta.
-            </p>
+            <MetricGroup
+              title="Resultado de la simulación (Plant Simulation)"
+              detail="26 días, dos turnos, 37.000 L/día. Antes: la planta actual. Después: con la hiladora continua y la celda robotizada."
+              metrics={study.simulation}
+              note={study.simulationNote}
+            />
+            <MetricGroup
+              title="Diagnóstico (cálculo del VSM)"
+              detail="El cálculo a mano con que se encontraron los cuellos de botella."
+              metrics={study.diagnosis}
+            />
           </div>
         </section>
       )}
@@ -195,23 +189,26 @@ export default function ProjectDetail() {
         }
       >
         {study?.architecture ? (
-          <CaseArchitecture data={study.architecture} />
+          <>
+            <CaseArchitecture data={study.architecture} />
+            {study.topics && <CaseTopics topics={study.topics} />}
+          </>
         ) : (
           <p className="cs-text">{project.methodology}</p>
         )}
       </CaseSection>
 
-      {study?.video && (
+      {study?.video && videoId && (
         <CaseSection
           id="demostracion"
           title="La integración, funcionando"
-          lead="La arquitectura no se quedó en el papel: la montamos en tres portátiles y la probamos de punta a punta."
+          lead="PLC, gemelo digital, celda robotizada, SCADA y MES funcionando juntos en tres portátiles."
           alt
         >
           <figure className="cs-video">
             <div className="cs-video__frame">
               <iframe
-                src={`https://www.youtube-nocookie.com/embed/${study.video.id}?rel=0`}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
                 title={study.video.title}
                 loading="lazy"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -220,7 +217,7 @@ export default function ProjectDetail() {
             </div>
             <figcaption>
               {study.video.caption}{' '}
-              <a href={`https://www.youtube.com/watch?v=${study.video.id}`} target="_blank" rel="noreferrer" className="v-link">
+              <a href={VIDEO_URL} target="_blank" rel="noreferrer" className="v-link">
                 Ver en YouTube
               </a>
             </figcaption>
@@ -244,11 +241,22 @@ export default function ProjectDetail() {
         </div>
       )}
 
+      {study?.modules && (
+        <CaseSection
+          id="modulos"
+          title="Resultados por módulo"
+          lead="Cada entregable del proyecto con su evidencia: capturas reales de Studio 5000, NX, el SCADA y el MES, RobotStudio y Plant Simulation, y sus archivos."
+          alt
+        >
+          <CaseModules modules={study.modules} />
+        </CaseSection>
+      )}
+
       {study?.schedule && (
         <CaseSection
           id="cronograma"
           title="Cronograma"
-          lead="El contrato principal dura 12 semanas de ingeniería y validación virtual. Después vienen tres otrosíes, cada uno condicionado a su compuerta."
+          lead="15 meses, de octubre de 2026 a diciembre de 2027, en 4 fases con compuertas. La fase 0 son 12 semanas de ingeniería y validación virtual."
         >
           <CaseSchedule data={study.schedule} />
         </CaseSection>
@@ -256,11 +264,11 @@ export default function ProjectDetail() {
 
       <CaseSection
         id="resultados"
-        title="Resultados"
-        lead="Lo que entregamos y lo que muestra la simulación de la línea."
+        title="Evaluación técnica y económica"
+        lead="Lo que entregamos y lo que vale la oferta para el cliente."
         alt
       >
-        <CaseResults figures={study?.figures} results={project.results} finance={study?.finance} />
+        <CaseResults results={project.results} finance={study?.finance} sensitivity={study?.sensitivity} />
       </CaseSection>
 
       <CaseSection
@@ -294,28 +302,45 @@ export default function ProjectDetail() {
         <CaseSection
           id="documentos"
           title="Documentos del proyecto"
-          lead="Los planos y diagramas originales, en PDF."
+          lead="Todos los entregables, agrupados por módulo. Los PDF se abren aquí; el resto de archivos (programas, modelos y hojas de cálculo) está en GitHub."
           alt
         >
-          <ul className="cs-docs">
-            {study.documents.map(item => (
-              <li key={item.code}>
-                <a href={item.file} target="_blank" rel="noreferrer" className="cs-doc">
-                  <FileText size={22} aria-hidden="true" />
-                  <span className="cs-doc__code">{item.code}</span>
-                  <strong>{item.title}</strong>
-                  <span className="cs-doc__desc">{item.description}</span>
-                  <span className="cs-doc__open">Abrir PDF</span>
-                </a>
-              </li>
+          <div className="cs-docgroups">
+            {study.documents.map(group => (
+              <section key={group.module} className="cs-docgroup" aria-label={group.module}>
+                <h3>{group.module}</h3>
+                <ul className="cs-doclinks">
+                  {group.items.map(item => <DocLink key={item.title} item={item} />)}
+                </ul>
+                {group.readme && (
+                  <a href={group.readme} target="_blank" rel="noreferrer" className="v-link cs-docgroup__more">
+                    <Github size={16} aria-hidden="true" />
+                    Ver en GitHub
+                  </a>
+                )}
+              </section>
             ))}
-          </ul>
+          </div>
           {study.repository && (
             <a href={study.repository} target="_blank" rel="noreferrer" className="v-link cs-repo">
               <Github size={18} aria-hidden="true" />
               Ver todo el proyecto en GitHub
             </a>
           )}
+        </CaseSection>
+      )}
+
+      {study?.conclusions && (
+        <CaseSection
+          id="conclusiones"
+          title="Conclusiones y propuesta de valor"
+          lead="Lo que demuestra el proyecto y por qué le sirve al cliente."
+        >
+          <CaseConclusions data={study.conclusions} />
+          <Link to="/aprendizaje" className="v-link cs-repo">
+            Leer el proceso de aprendizaje del equipo
+            <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </CaseSection>
       )}
 
@@ -332,5 +357,40 @@ export default function ProjectDetail() {
         </div>
       </section>
     </article>
+  );
+}
+
+function MetricGroup({ title, detail, metrics, note }: { title: string; detail: string; metrics: CaseMetric[]; note?: string }) {
+  return (
+    <div className="cs-metric-group">
+      <div className="cs-metric-group__head">
+        <h2>{title}</h2>
+        <p>{detail}</p>
+      </div>
+      <ul className="cs-metrics__list">
+        {metrics.map((metric, index) => (
+          <Reveal as="li" key={metric.label} className="cs-metric" delay={index * 70}>
+            <p className="cs-metric__label">{metric.label}</p>
+            <p className="cs-metric__values">
+              {metric.before && (
+                <>
+                  <span className="cs-metric__before">
+                    <span className="v-visually-hidden">Antes: </span>
+                    {metric.before}
+                  </span>
+                  <ArrowRight size={20} aria-hidden="true" className="cs-metric__arrow" />
+                </>
+              )}
+              <span className="cs-metric__after">
+                <span className="v-visually-hidden">Después: </span>
+                {metric.after}
+              </span>
+            </p>
+            {metric.note && <p className="cs-metric__note">{metric.note}</p>}
+          </Reveal>
+        ))}
+      </ul>
+      {note && <p className="cs-metrics__source">{note}</p>}
+    </div>
   );
 }

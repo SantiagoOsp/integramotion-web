@@ -1,0 +1,128 @@
+/* Proceso de aprendizaje */
+
+.lr-hero.v-band {
+  min-height: min(64vh, 560px);
+  padding-block: 120px 64px;
+}
+
+.lr-hero__title {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 64px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.lr-head {
+  margin-bottom: 40px;
+}
+
+.lr-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lr-group__item {
+  padding: 26px 28px;
+  border-radius: var(--v-radius);
+  background: var(--v-bg-2);
+  border: 1px solid var(--v-line);
+  border-left: 3px solid var(--v-accent);
+}
+
+.lr-group__item h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lr-group__item p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--v-muted);
+}
+
+.lr-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lr-person {
+  padding: 26px 28px;
+  border-radius: var(--v-radius);
+  background: var(--v-card);
+  border: 1px solid var(--v-line);
+}
+
+.lr-person__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--v-line);
+}
+
+.lr-person__head img {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--v-line-2);
+}
+
+.lr-person__head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lr-person__head p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v-accent);
+}
+
+.lr-person__body {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.lr-person__body dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v-dim);
+}
+
+.lr-person__body dd {
+  margin: 4px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--v-text);
+}
+
+.lr-back {
+  margin-top: 36px;
+}
+
+@media (max-width: 860px) {
+  .lr-group,
+  .lr-people {
+    grid-template-columns: 1fr;
+  }
+
+  .lr-person,
+  .lr-group__item {
+    padding: 22px 20px;
+  }
+}

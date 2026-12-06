@@ -38,7 +38,7 @@ const zones: Zone[] = [
     title: 'Una línea, tres quesos, 22 estaciones',
     text:
       'Campesino, doble crema y mozzarella comparten recepción, pasteurización, hilado, empaque y despacho. Diseñamos la distribución, el control y la información de toda la línea.',
-    stations: '9.000 L/día de leche para quesos'
+    stations: '21.000 L/día de leche para quesos: 7 lotes en 3 tinas'
   },
   {
     id: 'leche',
@@ -63,7 +63,7 @@ const zones: Zone[] = [
     tab: 'Formado',
     title: 'Prensado, acidificación e hilado',
     text:
-      'Aquí está el cuello de botella del caso: la hiladora compartida entre doble crema y mozzarella, que se reemplaza en la etapa 2.',
+      'Aquí está el cuello de botella del caso: la hiladora compartida entre doble crema y mozzarella, que se reemplaza por una hiladora continua de 300 kg/h en la fase 2.',
     stations: 'E08–E10 campesino · E11–E12 acidificación · E13 hiladora · E14–E15 acondicionamiento',
     floor: [30, 0, 19, 30]
   },

@@ -132,7 +132,7 @@ const labels: Record<FieldName, string> = {
 const faqs = [
   {
     q: '¿Tengo que invertir en todo el proyecto de una vez?',
-    a: 'No. Trabajamos por etapas y cada una termina en una compuerta con criterios medibles. Si no se cumplen, te detienes con la ingeniería ya recibida y sin comprar equipos.'
+    a: 'No. Trabajamos por fases y cada una termina en una compuerta con criterios medibles. Si no se cumplen, te detienes con la ingeniería ya recibida y sin comprar equipos.'
   },
   {
     q: '¿Sirve si mi planta tiene equipos antiguos?',
@@ -637,7 +637,7 @@ export default function Contact() {
                 </li>
                 <li>
                   <strong>Proponemos un diagnóstico</strong>
-                  <span>Si tiene sentido, definimos el alcance de la etapa 0.</span>
+                  <span>Si tiene sentido, definimos el alcance de la fase 0.</span>
                 </li>
               </ol>
             </Reveal>

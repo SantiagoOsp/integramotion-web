@@ -53,7 +53,7 @@ export const services: Service[] = [
     tag: 'Datos',
     bullets: [
       'MQTT entre el PLC, el SCADA y la celda',
-      'Registros SQL por lote',
+      'Lotes, OEE y mantenimiento en el MES',
       'Órdenes y reportes con el ERP'
     ]
   },

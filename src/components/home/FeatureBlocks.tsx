@@ -180,7 +180,7 @@ const features: Feature[] = [
     bullets: [
       'Control con PLC y enclavamientos que funcionan sin red',
       'SCADA ISA-101 y MES ligero en Node-RED, conectados por MQTT',
-      'Órdenes, consumos y producción sincronizados con el ERP'
+      'Conexión del MES con SAP Business One diseñada por API REST'
     ],
     link: { to: '/servicios', label: 'Conocer la integración' },
     visual: <IntegrateVisual />
@@ -189,11 +189,11 @@ const features: Feature[] = [
     id: 'operar',
     title: 'Medimos cada lote',
     text:
-      'Con un MES ligero, la planta sabe qué pasó en cada lote, cuánto rindió y cuánto costó.',
+      'Con un MES ligero, la planta sabe qué pasó en cada lote: su receta, sus paros, su OEE y el mantenimiento pendiente.',
     bullets: [
-      'Trazabilidad del proveedor de leche al cliente en menos de 4 h',
+      'Cada lote con su receta, sus fases y su resultado en el MES',
       'OEE por máquina y turno, con paros y causas',
-      'Rendimiento y costo real por lote frente a la receta'
+      'Meta de diseño: rendimiento y costo real por lote frente a la receta'
     ],
     link: { to: '/proyectos/planta-lacteos', label: 'Ver el caso completo' },
     visual: <OperateVisual />

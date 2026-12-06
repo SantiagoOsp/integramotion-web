@@ -7,8 +7,8 @@ import { useTilt } from './useMotion';
 
 const results = [
   'Hiladora de 70 a 300 kg/h: el hilado cabe con holgura en su turno',
-  'Trazabilidad de cada lote, del carrotanque al cliente',
-  'Inversión por etapas con VPN proyectado de $824 M a 2037'
+  'Demanda cumplida del 48 % al 92 % en la simulación de 26 días',
+  'Inversión por fases con VPN proyectado de COP 820,5 M'
 ];
 
 const deliverables = [

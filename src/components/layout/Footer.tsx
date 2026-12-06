@@ -8,6 +8,7 @@ const navigation = [
   { label: 'Servicios', path: '/servicios' },
   { label: 'Tecnologías', path: '/tecnologias' },
   { label: 'Proyectos', path: '/proyectos' },
+  { label: 'Aprendizaje', path: '/aprendizaje' },
   { label: 'Contacto', path: '/contacto' }
 ];
 
@@ -65,6 +66,14 @@ export default function Footer() {
             <Link to="/tecnologias">
               Transformación digital
             </Link>
+
+            <a
+              href="https://github.com/SantiagoOsp/IntegraMotion---Soluciones-industriales"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Repositorio del proyecto en GitHub
+            </a>
           </div>
 
           <div className="footer-column">

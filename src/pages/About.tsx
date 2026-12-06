@@ -66,7 +66,7 @@ const values: Value[] = [
     title: 'Compromiso',
     description: 'Trabajamos con responsabilidad y colaboración.',
     practice:
-      'Cada etapa termina en una compuerta con cifras. Si no se cumplen, el cliente no compra equipos.',
+      'Cada fase termina en una compuerta con cifras. Si no se cumplen, el cliente no compra equipos.',
     icon: ShieldCheck
   }
 ];
@@ -108,41 +108,53 @@ const order = ['CEO', 'CTO', 'COO', 'CFO', 'CDO', 'CCO'];
 function Counter({ value, label }: { value: number; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [shown, setShown] = useState(0);
+  // Empieza en el valor real: si la animación no corre (lectores,
+  // capturas, movimiento reducido), nunca se ve un 0.
+  const [shown, setShown] = useState(value);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || reduced || !('IntersectionObserver' in window)) {
+      setShown(value);
+      return;
+    }
 
-    if (reduced) {
+    // Solo se anima si el contador todavía no está en pantalla
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
       setShown(value);
       return;
     }
 
     let frame = 0;
+    setShown(0);
     const observer = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
+      if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
       const start = performance.now();
       const tick = (now: number) => {
-        const t = Math.min((now - start) / 1400, 1);
+        const t = Math.min((now - start) / 1200, 1);
         setShown(Math.round((1 - Math.pow(1 - t, 3)) * value));
         if (t < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
+    }, { threshold: 0.1 });
 
     observer.observe(node);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
+      setShown(value);
     };
   }, [value, reduced]);
 
   return (
     <div ref={ref} className="ab-counter">
       <dt>{label}</dt>
-      <dd aria-label={String(value)}>{shown}</dd>
+      <dd>
+        <span aria-hidden="true">{shown}</span>
+        <span className="v-visually-hidden">{value}</span>
+      </dd>
     </div>
   );
 }

@@ -14,16 +14,16 @@ import { useTilt } from './useMotion';
 
 const facts = [
   {
-    value: '18,8 h',
-    label: 'al día necesitaría la termoformadora con carga manual si se exporta campesino'
+    value: '9,4 → 6,0 s',
+    label: 'por pieza en la termoformadora E16: el robot carga al ritmo de diseño de la máquina'
   },
   {
-    value: '10,8 h',
-    label: 'con la celda robotizada: la máquina trabaja a su velocidad de diseño'
+    value: '+90 %',
+    label: 'piezas al día por la E16 en la simulación: de 2.377 a 4.526'
   },
   {
     value: 'IRB 360',
-    label: 'robot delta validado en RobotStudio antes de decidir la compra'
+    label: 'robot delta elegido con 4,45/5 en la matriz y validado en RobotStudio'
   }
 ];
 
@@ -54,8 +54,9 @@ export default function RoboticsBand() {
         </h2>
         <p className="v-lead">
           La celda de carga de la termoformadora se diseñó y se
-          validó completa en su gemelo digital. Se compra solo si el
-          contrato de exportación la exige.
+          validó completa en su gemelo digital. Es la fase 3 del
+          proyecto: se aprueba en su compuerta, cuando se firme el
+          contrato de exportación (abril de 2027).
         </p>
         <Link to="/proyectos/planta-lacteos" className="v-link">
           Ver cómo se decidió

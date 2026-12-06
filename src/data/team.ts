@@ -22,7 +22,7 @@ export const team: TeamMember[] = [
       'de los proyectos de ingeniería y el aprovechamiento ' +
       'de los recursos.',
     projectFocus:
-      'Simulación en Tecnomatix Plant Simulation y diseño del layout de la planta.',
+      'VSM y simulación en Tecnomatix Plant Simulation.',
     photo: `${import.meta.env.BASE_URL}team/yesid-ojeda.webp`
   },
   {
@@ -36,7 +36,7 @@ export const team: TeamMember[] = [
       'de soluciones de automatización, control industrial ' +
       'y tecnologías de ingeniería.',
     projectFocus:
-      'Modelos ISA-88 e ISA-95, transformación digital y edición del proyecto.',
+      'ISA-88 y recetas, PLC con Grafcet y Ladder, gemelo digital en NX y comunicaciones.',
     photo: `${import.meta.env.BASE_URL}team/marco-morales.webp`
   },
   {
@@ -50,7 +50,7 @@ export const team: TeamMember[] = [
       'el aprovechamiento de datos y el desarrollo ' +
       'de operaciones inteligentes y conectadas.',
     projectFocus:
-      'Identidad empresarial y transformación digital.',
+      'Árbol de problemas, medidas organizacionales y Tecnomatix.',
     photo: `${import.meta.env.BASE_URL}team/juan-moreno.webp`
   },
   {
@@ -63,7 +63,7 @@ export const team: TeamMember[] = [
       'económica de proyectos y la asignación estratégica ' +
       'de recursos para apoyar el crecimiento de IntegraMotion.',
     projectFocus:
-      'Gestión, administración y modelo financiero de la oferta.',
+      'Finanzas, cronograma, SCADA y MES.',
     photo: `${import.meta.env.BASE_URL}team/dixon-cuesta.webp`
   },
   {
@@ -77,7 +77,7 @@ export const team: TeamMember[] = [
       'industriales de los clientes con soluciones ' +
       'de ingeniería y tecnología.',
     projectFocus:
-      'EDT del proyecto y estructuración de la información.',
+      'Instrumentación y celda robotizada: selección del robot, RobotStudio y análisis de riesgos.',
     photo: `${import.meta.env.BASE_URL}team/carlos-guzman.webp`
   },
   {
@@ -91,7 +91,7 @@ export const team: TeamMember[] = [
       'e impulsa el desarrollo de soluciones innovadoras ' +
       'de ingeniería y automatización.',
     projectFocus:
-      'Identidad empresarial y transformación digital.',
+      'Gestión del proyecto, ISA-95, ERP SAP Business One, página web y repositorio.',
     photo: `${import.meta.env.BASE_URL}team/santiago-ospina.webp`
   }
 ];

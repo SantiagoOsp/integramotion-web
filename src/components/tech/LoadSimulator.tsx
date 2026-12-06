@@ -218,7 +218,7 @@ export default function LoadSimulator() {
               </clipPath>
               <g clipPath="url(#tc-tank-clip)">
                 <rect x="90" y={tankTop} width="120" height={tankH} className="tc-tank-bg" />
-                <rect x="90" y={levelY} width="120" height={tankTop + tankH - levelY} className="tc-milk" />
+                <rect x="90" y={levelY} width="120" height={Math.max(0, tankTop + tankH - levelY)} className="tc-milk" />
               </g>
               <line x1="86" x2="214" y1={targetY} y2={targetY} className="tc-target" />
               <text x="218" y={targetY + 4} className="tc-tag tc-tag--muted">4.500 L</text>

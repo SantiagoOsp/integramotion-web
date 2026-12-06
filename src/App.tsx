@@ -15,6 +15,7 @@ import Technologies from './pages/Technologies';
 
 import ServicesPage from './pages/ServicesPage';
 import Contact from './pages/Contact';
+import Learning from './pages/Learning';
 
 export default function App() {
   return (
@@ -45,6 +46,11 @@ export default function App() {
         <Route
           path="/proyectos/:slug"
           element={<ProjectDetail />}
+        />
+
+        <Route
+          path="/aprendizaje"
+          element={<Learning />}
         />
 
         <Route

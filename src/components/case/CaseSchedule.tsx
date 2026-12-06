@@ -11,13 +11,13 @@ import type { CaseSchedule as Schedule } from '../../types/ProjectCase';
 type View = 'project' | 'contract';
 
 export default function CaseSchedule({ data }: { data: Schedule }) {
-  const [view, setView] = useState<View>('contract');
-  const quarters = data.quarters.flatMap(y => y.quarters.map(q => ({ year: y.year, q })));
-  const cols = view === 'project' ? quarters.length : data.weeks;
+  const [view, setView] = useState<View>('project');
+  const periods = data.periods.flatMap(y => y.labels.map(label => ({ year: y.year, label })));
+  const cols = view === 'project' ? periods.length : data.weeks;
 
   const tabs: { id: View; label: string }[] = [
-    { id: 'contract', label: `Contrato principal · ${data.weeks} semanas` },
-    { id: 'project', label: 'Proyecto completo · 2026 a 2028' }
+    { id: 'project', label: `Proyecto completo · ${periods.length} meses` },
+    { id: 'contract', label: `Fase 0 · ${data.weeks} semanas` }
   ];
 
   return (
@@ -50,14 +50,14 @@ export default function CaseSchedule({ data }: { data: Schedule }) {
             <>
               <div className="cs-gantt__corner" />
               <div className="cs-gantt__years">
-                {data.quarters.map(y => (
-                  <span key={y.year} style={{ '--n': y.quarters.length } as CSSProperties}>{y.year}</span>
+                {data.periods.map(y => (
+                  <span key={y.year} style={{ '--n': y.labels.length } as CSSProperties}>{y.year}</span>
                 ))}
               </div>
               <div className="cs-gantt__corner" />
               <div className="cs-gantt__scale">
-                {quarters.map(item => (
-                  <span key={`${item.year}-${item.q}`}>{item.q}</span>
+                {periods.map(item => (
+                  <span key={`${item.year}-${item.label}`}>{item.label}</span>
                 ))}
               </div>
               {data.phases.map(bar => (
@@ -95,7 +95,7 @@ export default function CaseSchedule({ data }: { data: Schedule }) {
       <p className="cs-gantt__note">
         {view === 'contract'
           ? 'Los rombos llenos marcan los hitos de pago. El diseño se aprueba en la semana 8 y la entrega final cierra la semana 12.'
-          : 'Cada etapa se contrata solo si la anterior supera su compuerta, medida con cifras.'}
+          : 'Octubre de 2026 a diciembre de 2027. Cada fase se aprueba solo si la anterior supera su compuerta; la fase 3 depende del contrato de exportación.'}
       </p>
     </div>
   );

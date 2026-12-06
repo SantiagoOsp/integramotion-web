@@ -12,43 +12,47 @@ const doc = (name: string) => `${base}docs/planta-lacteos/${name}`;
 
 const all = ['santiago', 'marco', 'dixon', 'yesid', 'juan', 'carlos'];
 
+const REPO = 'https://github.com/SantiagoOsp/IntegraMotion---Soluciones-industriales';
+const gh = (path: string) => `${REPO}/blob/main/${path}`;
+const ghTree = (path: string) => `${REPO}/tree/main/${path}`;
+const readme = {
+  caso: `${REPO}#1--caso-y-diagnóstico`,
+  proceso: `${REPO}#2--proceso-de-quesos-e-isa-88`,
+  arquitectura: `${REPO}#3--arquitectura-de-automatización-isa-95`,
+  grafcet: `${REPO}#4--grafcet-y-lógica-ladder`,
+  nx: `${REPO}#5--gemelo-digital-en-nx`,
+  scada: `${REPO}#6--scada-mes-y-node-red`,
+  celda: `${REPO}#7--celda-robotizada-r-01`,
+  simulacion: `${REPO}#8--simulación-en-tecnomatix-plant-simulation`,
+  gestion: `${REPO}#9--gestión-y-finanzas`
+};
+
 export const cases: ProjectCase[] = [
   {
     slug: 'planta-lacteos',
     heroImage: img('simulacion-planta.jpg'),
     client: 'Lácteos Fúquene S.A.S.',
     location: 'Ubaté, Cundinamarca',
-    period: 'Semestre 2026-2',
+    period: 'Semestre 2026-2 · finalizado',
     team: 'Seis ingenieros',
     role: 'Ingeniería, integración y gerencia',
     headline:
-      'Diseñamos cómo la quesería puede cumplir una demanda de 37.000 L/día en dos turnos, con información en tiempo real desde el ERP hasta la máquina.',
+      'La planta pasa de 25.000 a 37.000 L/día. Diseñamos, programamos y validamos cómo la quesería cumple esa demanda en dos turnos, con información en tiempo real de la máquina al ERP.',
 
-    metrics: [
-      {
-        label: 'Piezas empacadas cada día',
-        before: '67 %',
-        after: '100 %',
-        note: 'Hoy faltan 1.611 piezas al día; con la solución quedan 1.491 de holgura.'
-      },
-      {
-        label: 'Ciclo de la termoformadora',
-        before: '9,4 s',
-        after: '6,0 s',
-        note: 'La celda robotizada R-01 carga los moldes al ritmo de diseño de la máquina.'
-      },
-      {
-        label: 'OEE de la termoformadora',
-        before: '62 %',
-        after: '76,5 %',
-        note: 'Disponibilidad, rendimiento y calidad de la estación E16.'
-      },
-      {
-        label: 'Uso de la ventana de hilado',
-        before: '158 %',
-        after: '41 %',
-        note: 'La marmita de 70 kg/h se reemplaza por una hiladora continua de 300 kg/h.'
-      }
+    simulation: [
+      { label: 'Piezas al día por la E16', before: '2.377', after: '4.526', note: '+90 % de piezas buenas por la termoformadora.' },
+      { label: 'Demanda cumplida', before: '48 %', after: '92 %', note: 'La mozzarella llega al 102 %.' },
+      { label: 'OEE de la termoformadora E16', before: '28 %', after: '54 %', note: 'Con el ciclo de diseño de 6,0 s como ideal.' },
+      { label: 'Tiempo entre piezas', before: '21,2 s', after: '11,1 s', note: 'Frente a un takt de 10,2 s.' },
+      { label: 'Piezas por hora', before: '170', after: '323', note: 'Dos turnos de 14 h, 26 días simulados.' }
+    ],
+    simulationNote:
+      'El OEE simulado (54 %) es menor que el del VSM (76,5 %) porque en la simulación la E16 ya no limita: pasa parte del turno esperando producto, y esa espera cuenta como pérdida.',
+    diagnosis: [
+      { label: 'Piezas empacadas cada día', before: '67 %', after: '100 %', note: 'Hoy faltan 1.611 piezas al día; con la solución quedan 1.491 de holgura.' },
+      { label: 'Ciclo de la termoformadora', before: '9,4 s', after: '6,0 s', note: 'La celda robotizada R-01 carga los moldes al ritmo de diseño de la máquina.' },
+      { label: 'OEE de la termoformadora', before: '62 %', after: '76,5 %', note: 'Supone la E16 siempre alimentada.' },
+      { label: 'Uso de la ventana de hilado', before: '158 %', after: '41 %', note: 'Marmita de 70 kg/h frente a hiladora continua de 300 kg/h.' }
     ],
 
     trees: {
@@ -152,7 +156,7 @@ export const cases: ProjectCase[] = [
         code: '6',
         name: 'Finanzas y oferta',
         packages: [
-          { code: '6.1', name: 'Modelo financiero y oferta', owners: ['dixon'], output: 'VPN, TIR y compuertas por etapa' },
+          { code: '6.1', name: 'Modelo financiero y oferta', owners: ['dixon'], output: 'VPN, TIR y compuertas por fase' },
           { code: '6.2', name: 'Presupuesto y financiación', owners: ['dixon', 'santiago'], output: 'Crédito de fomento y beneficio tributario' }
         ]
       }
@@ -200,16 +204,16 @@ export const cases: ProjectCase[] = [
     showOrderFlow: true,
 
     schedule: {
-      quarters: [
-        { year: '2026', quarters: ['T3', 'T4'] },
-        { year: '2027', quarters: ['T1', 'T2', 'T3', 'T4'] },
-        { year: '2028', quarters: ['T1', 'T2', 'T3', 'T4'] }
+      periodTitle: 'Mes',
+      periods: [
+        { year: '2026', labels: ['Oct', 'Nov', 'Dic'] },
+        { year: '2027', labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'] }
       ],
       phases: [
-        { name: 'Contrato principal: ingeniería y validación virtual', start: 1, end: 2, main: true },
-        { name: 'Otrosí 1: montaje y puesta en marcha de la etapa 1', start: 2, end: 4 },
-        { name: 'Otrosí 2: ingeniería de detalle e implementación de la etapa 2', start: 6, end: 8 },
-        { name: 'Otrosí 3: celda robotizada', start: 8, end: 10 }
+        { name: 'Fase 0: ingeniería y validación virtual (12 semanas)', start: 0, end: 3, main: true },
+        { name: 'Fase 1: instrumentación, PLC, SCADA y MES', start: 3, end: 7 },
+        { name: 'Fase 2: hiladora continua y CIP', start: 6, end: 10 },
+        { name: 'Fase 3: celda robotizada (con el contrato de exportación)', start: 10, end: 15 }
       ],
       weeks: 12,
       tasks: [
@@ -245,35 +249,245 @@ export const cases: ProjectCase[] = [
       {
         src: img('estadisticas-recursos.jpg'),
         alt: 'Gráfica de barras de Plant Simulation con el porcentaje de tiempo de cada estación trabajando, esperando, bloqueada, en falla y sin planear.',
-        caption: 'Estados de cada estación en la simulación. Las moldeadoras de Q1 y Q2 y la termoformadora son las que más trabajan: ahí está el cuello de botella.'
+        caption: 'Estados de cada estación en la simulación: dónde se trabaja, dónde se espera y dónde se bloquea.'
       }
     ],
 
-    finance: [
-      { label: 'Inversión total, etapas 0 a 2', value: '$1.590 M', note: 'Con imprevistos, sin IVA' },
-      { label: 'Valor presente neto a 10 años', value: '$824 M' },
-      { label: 'Tasa interna de retorno', value: '24,3 %', note: 'Frente a un costo de capital de 12,8 %' },
-      { label: 'Relación beneficio/costo', value: '1,46' },
-      { label: 'Recuperación de la inversión', value: '4,7 años' },
-      { label: 'Celda robotizada, etapa 3', value: '$298 M de VPN', note: 'Se compra solo con el contrato de exportación firmado' }
+    modules: [
+      {
+        id: 'isa88',
+        tag: 'TQ-301',
+        title: 'Proceso y recetas ISA-88',
+        text: 'Tres recetas maestras (RM-Q1, RM-Q2 y RM-Q3) para 21.000 L/día en 7 lotes y 3 tinas. Al día salen 3.283 piezas de campesino, 1.652 de doble crema y 54 bloques de mozzarella, sobre una línea de 22 estaciones.',
+        facts: ['21.000 L/día', '7 lotes en 3 tinas', '4.935 piezas por la E16'],
+        figures: [
+          { src: img('flujo-estaciones-quesos.jpg'), alt: 'Diagrama de flujo de las 22 estaciones de la quesería, de la recepción de leche al despacho.', caption: 'Flujo de las 22 estaciones de la quesería, de la recepción de leche al despacho.' },
+          { src: img('distribucion-planta-quesos.jpg'), alt: 'Distribución en planta de la quesería por zonas: leche, tinas, formado, empaque y despacho, con la lista de equipos.', caption: 'Distribución de la planta por zonas, con la lista de equipos y sus medidas.' }
+        ],
+        links: [
+          { title: 'Imágenes del proceso', description: 'Carpeta en GitHub', github: ghTree('02_Proceso_e_ISA-88/imagenes') }
+        ],
+        readme: readme.proceso
+      },
+      {
+        id: 'grafcet',
+        tag: 'PLC-01',
+        title: 'Grafcet y Ladder',
+        text: 'Tres Grafcet en paralelo (celda R-01, termoformadora E16 e inspección E18), en nivel funcional y tecnológico. El programa de 48 peldaños en Studio 5000 maneja recetas y lotes, y corre en un CompactLogix 5380 emulado.',
+        facts: ['3 Grafcet en paralelo', '48 peldaños', 'Recetas y lotes en el PLC'],
+        figures: [
+          { src: img('04-studio5000-ladder-en-linea.jpg'), alt: 'Programa Ladder del tramo de salida en línea en Studio 5000.', caption: 'Programa Ladder en línea en Studio 5000, con Logix Emulate.' }
+        ],
+        links: [
+          { title: 'Grafcet de coordinación', description: 'PDF', file: doc('Grafcet_Coordinacion.pdf'), github: gh('04_Grafcet_y_Ladder/Grafcet_Coordinacion.pdf') },
+          { title: 'D08 Grafcet funcional', description: 'PDF', file: doc('D08_Grafcet_Funcional.pdf'), github: gh('04_Grafcet_y_Ladder/D08_Grafcet_Funcional.pdf') },
+          { title: 'D09 Grafcet tecnológico', description: 'PDF', file: doc('D09_Grafcet_Tecnologico.pdf'), github: gh('04_Grafcet_y_Ladder/D09_Grafcet_Tecnologico.pdf') },
+          { title: 'Proyecto IM_Tramo.ACD', description: 'Studio 5000', github: gh('04_Grafcet_y_Ladder/IM_Tramo.ACD') }
+        ],
+        readme: readme.grafcet
+      },
+      {
+        id: 'nx',
+        tag: 'NX-MCD',
+        title: 'Gemelo digital en NX',
+        text: 'El tramo de salida modelado en NX Mechatronics Concept Designer, con 13 señales enlazadas al PLC por OPC a través de RSLinx Classic: 4 sensores y 9 actuadores. El PLC mueve el gemelo como si fuera la planta.',
+        facts: ['13 señales por OPC', '4 sensores', '9 actuadores'],
+        figures: [
+          { src: img('08-nx-gemelo-tramo-completo.jpg'), alt: 'Gemelo digital del tramo de salida en NX MCD, con bandas, termoformadora, inspección y estiba.', caption: 'Tramo de salida completo en NX MCD.' },
+          { src: img('10-nx-rechazo-cy01.jpg'), alt: 'Gemelo digital en NX con el cilindro CY-01 rechazando una pieza.', caption: 'El cilindro de rechazo CY-01 saca una pieza que no cumple.' },
+          { src: img('gemelo-nx.jpg'), alt: 'Vista del gemelo digital en NX con la banda y la estiba de cajas.', caption: 'Banda de salida y estiba en el gemelo.' }
+        ],
+        links: [
+          { title: 'Modelo NX (Tramo_MCD.prt)', description: 'Carpeta en GitHub', github: ghTree('05_Gemelo_digital_NX/modelo') }
+        ],
+        readme: readme.nx
+      },
+      {
+        id: 'scada',
+        tag: 'HMI-01',
+        title: 'SCADA y MES',
+        text: 'SCADA bajo ISA-101 y MES ligero en Node-RED: recetas y lotes, órdenes, alarmas, tendencias, OEE, fallas, mantenimiento por horas y correo automático de cierre de turno.',
+        facts: ['ISA-101', 'OEE por turno', 'Correo de falla y de turno'],
+        figures: [
+          { src: img('scada.jpg'), alt: 'Pantalla de línea del SCADA con el estado del PLC, la celda IRB 360, la termoformadora E16 y la inspección E18 con la tendencia de peso.', caption: 'Pantalla de línea: PLC, robot, E16 y E18 con el peso de cada pieza.' },
+          { src: img('01-lotes-y-ordenes-con-reposiciones.jpg'), alt: 'Pantalla de lotes y recetas del MES con las órdenes de producción y el historial de lotes.', caption: 'Órdenes, recetas maestras e historial de lotes.' },
+          { src: img('06-resumen-oee-final.jpg'), alt: 'Pantalla de resumen con OEE, disponibilidad, rendimiento y calidad de la E16, y la vista general de la línea.', caption: 'Resumen del turno con OEE, disponibilidad, rendimiento y calidad.' },
+          { src: img('08-correo-reporte-de-turno.jpg'), alt: 'Correo automático con el reporte de cierre de turno: indicadores, producción, lotes, rechazos y mantenimiento.', caption: 'Correo automático de cierre de turno.' }
+        ],
+        links: [
+          { title: 'Flujo PC 1 (PLC y gemelo)', description: 'Node-RED', github: gh('06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC1.json') },
+          { title: 'Flujo PC 2 (celda robotizada)', description: 'Node-RED', github: gh('06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC2.json') },
+          { title: 'Flujo PC 3 (SCADA y MES)', description: 'Node-RED', github: gh('06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC3_v3_ISA101.json') },
+          { title: 'Capturas', description: 'Carpeta en GitHub', github: ghTree('06_SCADA_MES_NodeRED/capturas') }
+        ],
+        readme: readme.scada
+      },
+      {
+        id: 'celda',
+        tag: 'R-01',
+        title: 'Celda robotizada',
+        text: 'Robot delta ABB IRB 360 con visión: ganó la matriz de selección con 4,45/5 frente a FANUC, KUKA y Yaskawa. Ciclo de 1,28 s por pieza. El análisis de riesgos ISO 12100 encontró 11 peligros (1 crítico, 3 altos y 7 medios) y definió vallas, cortinas de luz y relé de seguridad PL d.',
+        facts: ['4,45/5 en la matriz', 'Ciclo de 1,28 s', '11 peligros ISO 12100'],
+        figures: [
+          { src: img('celda-robotstudio.jpg'), alt: 'Celda robotizada R-01 en ABB RobotStudio con el robot delta, vallas de seguridad y bandas.', caption: 'Celda R-01 en RobotStudio, con vallas y acceso protegido.' }
+        ],
+        links: [
+          { title: '14 Selección del robot', description: 'PDF', file: doc('14_Seleccion_Robot_R01.pdf'), github: gh('07_Celda_robotizada/14_Seleccion_Robot_R01.pdf') },
+          { title: 'Estación APM.rspag.zip', description: 'RobotStudio', github: gh('07_Celda_robotizada/APM.rspag.zip') }
+        ],
+        readme: readme.celda
+      },
+      {
+        id: 'simulacion',
+        tag: 'SIM-26d',
+        title: 'Simulación en Plant Simulation',
+        text: '26 días hábiles, dos turnos y 37.000 L/día, con la planta actual y con la solución. Las piezas por la E16 suben de 2.377 a 4.526 al día (+90 %) y la demanda cumplida pasa del 48 % al 92 %.',
+        facts: ['26 días', '+90 % de piezas', '92 % de la demanda'],
+        figures: [
+          { src: img('simulacion-planta.jpg'), alt: 'Vista 3D del modelo de la planta en Plant Simulation.', caption: 'Modelo 3D de la planta.' },
+          { src: img('lineas-q1-q2-q3.jpg'), alt: 'Vista 2D del modelo con las tres líneas de queso.', caption: 'Las líneas Q1, Q2 y Q3 en el modelo.' },
+          { src: img('estadisticas-recursos.jpg'), alt: 'Gráfica de estados de cada estación en la simulación.', caption: 'Estados de cada estación.' }
+        ],
+        links: [
+          { title: '19 Resultados de Tecnomatix', description: 'PDF', file: doc('19_Resultados_Tecnomatix_37000L.pdf'), github: gh('08_Simulacion_Tecnomatix/19_Resultados_Tecnomatix_37000L.pdf') },
+          { title: 'Modelo SimulacionAPMJ.spp', description: 'Plant Simulation', github: gh('08_Simulacion_Tecnomatix/SimulacionAPMJ.spp') }
+        ],
+        readme: readme.simulacion
+      }
     ],
 
+    topics: [
+      { topic: 'integramotion5/linea/estado', from: 'PC 1', to: 'PC 3', content: 'Tags del PLC: etapas, sensores, salidas y contadores' },
+      { topic: 'integramotion5/linea/inspeccion', from: 'PC 1', to: 'PC 3', content: 'Resultado de cada pieza en E18: peso, resultado y causa' },
+      { topic: 'integramotion5/linea/cmd', from: 'PC 3', to: 'PC 1', content: 'Órdenes a la línea: start, stop, reject' },
+      { topic: 'integramotion5/linea/receta', from: 'PC 3', to: 'PC 1', content: 'Receta, lote, cantidad y peso mínimo' },
+      { topic: 'integramotion5/robot/start', from: 'PC 1', to: 'PC 2', content: 'Inicio de un ciclo de carga del robot' },
+      { topic: 'integramotion5/robot/done', from: 'PC 2', to: 'PC 1, PC 3', content: 'Fin del ciclo del robot' },
+      { topic: 'integramotion5/robot/estado', from: 'PC 2', to: 'PC 1, PC 3', content: 'Estado del robot y de la puerta de la celda' },
+      { topic: 'integramotion5/robot/cmd', from: 'PC 3', to: 'PC 2', content: 'Órdenes al robot: arranque y rearme' }
+    ],
+
+    finance: [
+      { label: 'Inversión total', value: 'COP 2.237,3 M', note: 'Sin IVA, en 15 meses y 4 fases' },
+      { label: 'Equipos', value: 'COP 1.432,3 M', note: 'Más 15 % de imprevistos' },
+      { label: 'Ingeniería de IntegraMotion', value: 'COP 352,1 M', note: '4.243 horas' },
+      { label: 'Valor presente neto', value: 'COP 820,5 M', note: '10 años, tasa del 12 %' },
+      { label: 'Tasa interna de retorno', value: '19,4 %', note: 'Frente a 12 % exigido' },
+      { label: 'Recuperación de la inversión', value: '4,5 años', note: 'Beneficio anual en régimen de COP 882,3 M' }
+    ],
+    sensitivity: [
+      'Solo las fases 0 a 2, sin la celda: VPN de COP 355,9 M.',
+      'Con la celda pero sin el contrato de exportación: el VPN baja a COP 151,7 M.',
+      'El proyecto resiste beneficios 20 % menores o una inversión 20 % mayor.'
+    ],
+
+    conclusions: {
+      points: [
+        'La planta actual no procesa 37.000 L/día: en la simulación solo sale el 48 % de las piezas. Con la hiladora continua y la celda robotizada llega al 92 % de las piezas y al 100 % de la mozzarella.',
+        'El proyecto es rentable (VPN de COP 820,5 M y TIR de 19,4 %) y se aprueba por fases, con compuertas: el cliente no compra equipos que no necesita.',
+        'PLC, SCADA, MES, gemelo digital y robot funcionan juntos en un montaje de tres portátiles.'
+      ],
+      added: [
+        'Recetas y lotes manejados en el PLC.',
+        'Un MES funcional con OEE, fallas y mantenimiento por horas.',
+        'Correos automáticos de falla y de cierre de turno.',
+        'Los tres equipos comunicados por un broker MQTT en la nube.'
+      ],
+      proposal:
+        'IntegraMotion lleva la información de la máquina al ERP para que Ventas prometa con la capacidad real de la planta, no con la que supone.'
+    },
+
     video: {
-      id: 'j7CUE-bATSY',
-      title: 'Demostración de la integración en tres portátiles',
-      caption: 'El PLC virtual, la celda robotizada, el SCADA y el MES conectados por MQTT, cada uno en su portátil.'
+      title: 'Video final del proyecto IntegraMotion',
+      caption: 'El PLC, el gemelo digital, la celda robotizada, el SCADA y el MES funcionando juntos en tres portátiles.'
     },
 
     documents: [
-      { code: 'D01', title: 'Arquitectura de comunicaciones', description: 'Equipos, protocolos y redes OT e IT de la solución.', file: doc('D01_Arquitectura_Comunicaciones.pdf') },
-      { code: 'D02', title: 'Cronograma', description: 'El proyecto por trimestres y el contrato principal semana a semana.', file: doc('D02_Cronograma_Gantt.pdf') },
-      { code: 'D03', title: 'Pirámide ISA-95', description: 'Los equipos de la solución en cada nivel y su ritmo de decisión.', file: doc('D03_Piramide_ISA95.pdf') },
-      { code: 'D04', title: 'Recorrido de una orden', description: 'Cómo baja la orden del ERP a la máquina y suben los resultados.', file: doc('D04_Secuencia_Orden.pdf') },
-      { code: 'D06', title: 'Árboles de problemas y de objetivos', description: 'Causas, efectos y la solución que responde a cada una.', file: doc('D06_Arboles_Problemas_Objetivos.pdf') },
-      { code: 'D07', title: 'EDT con responsables', description: 'Los 19 paquetes de trabajo del contrato principal y quién los hizo.', file: doc('D07_EDT_Responsables.pdf') }
+      {
+        module: 'Caso y diagnóstico',
+        readme: readme.caso,
+        folder: ghTree('01_Caso_y_diagnostico'),
+        items: [
+          { code: 'D06', title: 'Árboles de problemas y de objetivos', description: 'Causas, efectos y la medida que responde a cada una.', file: doc('D06_Arboles_Problemas_Objetivos.pdf'), github: gh('01_Caso_y_diagnostico/D06_Arboles_Problemas_Objetivos.pdf') },
+          { code: 'D05', title: 'VSM antes y después a 37.000 L/día', description: 'Mapa de flujo de valor con el cálculo y la simulación.', file: doc('D05_VSM_Antes_Despues_37k.pdf'), github: gh('01_Caso_y_diagnostico/D05_VSM_Antes_Despues_37k.pdf') },
+          { title: 'VSM de las líneas', description: 'Flujo de valor de las líneas de la planta.', file: doc('VSM_lineas.pdf'), github: gh('01_Caso_y_diagnostico/VSM_lineas.pdf') },
+          { title: 'EDT del proceso productivo', description: 'Descomposición del proceso de la planta.', file: doc('EDT_proceso_productivo.pdf'), github: gh('01_Caso_y_diagnostico/EDT_proceso_productivo.pdf') },
+          { title: 'Medidas organizacionales', description: 'Cambios en procesos y personas que acompañan la solución.', file: doc('Medidas_organizacionales.pdf'), github: gh('01_Caso_y_diagnostico/Medidas_organizacionales.pdf') }
+        ]
+      },
+      {
+        module: 'Arquitectura ISA-95',
+        readme: readme.arquitectura,
+        folder: ghTree('03_Arquitectura_ISA-95'),
+        items: [
+          { code: 'D01', title: 'Arquitectura de comunicaciones', description: 'Equipos, protocolos y redes OT e IT.', file: doc('D01_Arquitectura_Comunicaciones.pdf'), github: gh('03_Arquitectura_ISA-95/D01_Arquitectura_Comunicaciones.pdf') },
+          { code: 'D03', title: 'Pirámide ISA-95', description: 'Los equipos de la solución en cada nivel.', file: doc('D03_Piramide_ISA95.pdf'), github: gh('03_Arquitectura_ISA-95/D03_Piramide_ISA95.pdf') },
+          { code: 'D04', title: 'Recorrido de una orden', description: 'La orden baja del ERP a la máquina y los resultados suben.', file: doc('D04_Secuencia_Orden.pdf'), github: gh('03_Arquitectura_ISA-95/D04_Secuencia_Orden.pdf') }
+        ]
+      },
+      {
+        module: 'Grafcet y Ladder',
+        readme: readme.grafcet,
+        folder: ghTree('04_Grafcet_y_Ladder'),
+        items: [
+          { title: 'Grafcet de coordinación', description: 'Las tres secuencias en paralelo y cómo se coordinan.', file: doc('Grafcet_Coordinacion.pdf'), github: gh('04_Grafcet_y_Ladder/Grafcet_Coordinacion.pdf') },
+          { code: 'D08', title: 'Grafcet funcional', description: 'La secuencia descrita por funciones.', file: doc('D08_Grafcet_Funcional.pdf'), github: gh('04_Grafcet_y_Ladder/D08_Grafcet_Funcional.pdf') },
+          { code: 'D09', title: 'Grafcet tecnológico', description: 'La secuencia con las señales reales del PLC.', file: doc('D09_Grafcet_Tecnologico.pdf'), github: gh('04_Grafcet_y_Ladder/D09_Grafcet_Tecnologico.pdf') },
+          { title: 'Proyecto IM_Tramo.ACD', description: 'Programa de Studio 5000.', github: gh('04_Grafcet_y_Ladder/IM_Tramo.ACD') }
+        ]
+      },
+      {
+        module: 'Gemelo digital en NX',
+        readme: readme.nx,
+        folder: ghTree('05_Gemelo_digital_NX'),
+        items: [
+          { title: 'Modelo NX', description: 'Piezas y ensamble Tramo_MCD.prt.', github: ghTree('05_Gemelo_digital_NX/modelo') }
+        ]
+      },
+      {
+        module: 'SCADA, MES y Node-RED',
+        readme: readme.scada,
+        folder: ghTree('06_SCADA_MES_NodeRED'),
+        items: [
+          { title: 'Flujo PC 1', description: 'PLC emulado, gemelo e inspección.', github: gh('06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC1.json') },
+          { title: 'Flujo PC 2', description: 'Celda robotizada.', github: gh('06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC2.json') },
+          { title: 'Flujo PC 3', description: 'SCADA ISA-101 y MES.', github: gh('06_SCADA_MES_NodeRED/flujos/IntegraMotion_PC3_v3_ISA101.json') },
+          { title: 'Capturas', description: 'Pantallas del SCADA y del MES.', github: ghTree('06_SCADA_MES_NodeRED/capturas') }
+        ]
+      },
+      {
+        module: 'Celda robotizada',
+        readme: readme.celda,
+        folder: ghTree('07_Celda_robotizada'),
+        items: [
+          { code: '14', title: 'Selección del robot', description: 'Matriz ponderada de cuatro robots delta.', file: doc('14_Seleccion_Robot_R01.pdf'), github: gh('07_Celda_robotizada/14_Seleccion_Robot_R01.pdf') },
+          { title: 'Estación de RobotStudio', description: 'Archivo APM.rspag.zip.', github: gh('07_Celda_robotizada/APM.rspag.zip') }
+        ]
+      },
+      {
+        module: 'Simulación',
+        readme: readme.simulacion,
+        folder: ghTree('08_Simulacion_Tecnomatix'),
+        items: [
+          { code: '19', title: 'Resultados de Tecnomatix', description: 'Antes y después a 37.000 L/día.', file: doc('19_Resultados_Tecnomatix_37000L.pdf'), github: gh('08_Simulacion_Tecnomatix/19_Resultados_Tecnomatix_37000L.pdf') },
+          { title: 'Modelo SimulacionAPMJ.spp', description: 'Plant Simulation.', github: gh('08_Simulacion_Tecnomatix/SimulacionAPMJ.spp') }
+        ]
+      },
+      {
+        module: 'Gestión y finanzas',
+        readme: readme.gestion,
+        folder: ghTree('09_Gestion_y_finanzas'),
+        items: [
+          { code: '16', title: 'Oferta comercial', description: 'Alcance, fases, honorarios e inversión.', file: doc('16_Oferta_Comercial_IntegraMotion.pdf'), github: gh('09_Gestion_y_finanzas/16_Oferta_Comercial_IntegraMotion.pdf') },
+          { code: 'D02', title: 'Cronograma', description: '15 meses en 4 fases y la fase 0 por semanas.', file: doc('D02_Cronograma_Gantt.pdf'), github: gh('09_Gestion_y_finanzas/D02_Cronograma_Gantt.pdf') },
+          { code: 'D07', title: 'EDT con responsables', description: 'Los 19 paquetes de trabajo y quién los hizo.', file: doc('D07_EDT_Responsables.pdf'), github: gh('09_Gestion_y_finanzas/D07_EDT_Responsables.pdf') },
+          { title: 'Modelo financiero', description: 'Excel con VPN, TIR y sensibilidades.', github: gh('09_Gestion_y_finanzas/Modelo_Financiero_IntegraMotion_37k.xlsx') },
+          { title: 'Presupuesto', description: 'Excel con equipos y horas de ingeniería.', github: gh('09_Gestion_y_finanzas/Presupuesto_IntegraMotion_37k.xlsx') }
+        ]
+      }
     ],
 
-    repository: 'https://github.com/SantiagoOsp/IntegraMotion---Soluciones-industriales'
+    repository: REPO
   }
 ];
 

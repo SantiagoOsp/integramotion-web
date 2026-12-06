@@ -92,7 +92,8 @@ export interface CaseBar {
 }
 
 export interface CaseSchedule {
-  quarters: { year: string; quarters: string[] }[];
+  periods: { year: string; labels: string[] }[];
+  periodTitle: string;
   phases: CaseBar[];
   weeks: number;
   tasks: CaseBar[];
@@ -106,10 +107,42 @@ export interface CaseFigure {
 }
 
 export interface CaseDocument {
-  code: string;
+  code?: string;
   title: string;
   description: string;
-  file: string;
+  file?: string;
+  github?: string;
+}
+
+export interface CaseDocumentGroup {
+  module: string;
+  readme?: string;
+  folder?: string;
+  items: CaseDocument[];
+}
+
+export interface CaseModule {
+  id: string;
+  tag: string;
+  title: string;
+  text: string;
+  facts?: string[];
+  figures: CaseFigure[];
+  links?: CaseDocument[];
+  readme?: string;
+}
+
+export interface CaseTopic {
+  topic: string;
+  from: string;
+  to: string;
+  content: string;
+}
+
+export interface CaseConclusions {
+  points: string[];
+  added: string[];
+  proposal: string;
 }
 
 export interface ProjectCase {
@@ -121,7 +154,9 @@ export interface ProjectCase {
   team: string;
   role: string;
   headline: string;
-  metrics: CaseMetric[];
+  simulation: CaseMetric[];
+  simulationNote?: string;
+  diagnosis: CaseMetric[];
   trees?: CaseTrees;
   people?: CasePerson[];
   work?: CaseWorkArea[];
@@ -130,8 +165,12 @@ export interface ProjectCase {
   showOrderFlow?: boolean;
   schedule?: CaseSchedule;
   figures?: CaseFigure[];
+  modules?: CaseModule[];
+  topics?: CaseTopic[];
   finance?: { label: string; value: string; note?: string }[];
-  video?: { id: string; title: string; caption: string };
-  documents?: CaseDocument[];
+  sensitivity?: string[];
+  conclusions?: CaseConclusions;
+  video?: { title: string; caption: string };
+  documents?: CaseDocumentGroup[];
   repository?: string;
 }

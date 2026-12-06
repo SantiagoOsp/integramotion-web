@@ -1575,3 +1575,73 @@
     transition: none;
   }
 }
+
+/* ======================================
+   El proyecto en una mirada
+====================================== */
+
+.v-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v-overview__card {
+  position: relative;
+  padding: 24px 22px 26px;
+  border-radius: var(--v-radius);
+  background: var(--v-bg-2);
+  border: 1px solid var(--v-line);
+}
+
+/* Burbuja de instrumento ISA-5.1 */
+.v-overview__bubble {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--v-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--v-accent);
+}
+
+.v-overview__card h3 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v-muted);
+}
+
+.v-overview__value {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.v-overview__text {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--v-muted);
+}
+
+@media (max-width: 1000px) {
+  .v-overview__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .v-overview__grid {
+    grid-template-columns: 1fr;
+  }
+}

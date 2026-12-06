@@ -10,6 +10,7 @@ const links = [
   { text: 'Servicios', url: '/servicios' },
   { text: 'Tecnologías', url: '/tecnologias' },
   { text: 'Proyectos', url: '/proyectos' },
+  { text: 'Aprendizaje', url: '/aprendizaje' },
 ];
 
 export default function Header() {

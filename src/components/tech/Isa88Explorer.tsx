@@ -16,8 +16,8 @@ interface Node {
 
 const physical: Node[] = [
   { depth: 0, level: 'Empresa', name: 'Lácteos Fúquene S.A.S.', detail: 'La empresa representada en la jerarquía del proceso.' },
-  { depth: 1, level: 'Sitio', name: 'Planta Ubaté', detail: 'Recibe 25.000 L de leche al día para yogur, quesos y UHT.' },
-  { depth: 2, level: 'Área', name: 'Fabricación de quesos', detail: 'Usa 9.000 L/día: campesino, doble crema y mozzarella.' },
+  { depth: 1, level: 'Sitio', name: 'Planta Ubaté', detail: 'Pasa de 25.000 a 37.000 L de leche al día para yogur, quesos y UHT.' },
+  { depth: 2, level: 'Área', name: 'Fabricación de quesos', detail: 'Usa 21.000 L/día en 7 lotes: campesino, doble crema y mozzarella.' },
   { depth: 3, level: 'Celda de proceso', name: 'PC-QUE', detail: 'Agrupa las tinas, la acidificación, la prensa, el hilado y el acondicionamiento.' },
   { depth: 4, level: 'Unidad', name: 'TQ-301 · Tina 1', detail: '5.000 L nominales. Elabora el campesino en lotes de 4.500 L.' },
   { depth: 5, level: 'Módulo de equipo', name: 'EM-301-Carga', detail: 'Carga la leche a la tina hasta el volumen de la receta.' },

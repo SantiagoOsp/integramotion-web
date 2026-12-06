@@ -173,7 +173,7 @@ export default function ProcessSchematic() {
             x="196"
             y={levelY}
             width="132"
-            height={tankTop + tankHeight - levelY}
+            height={Math.max(0, tankTop + tankHeight - levelY)}
             fill="url(#hm-milk)"
           />
           <line
