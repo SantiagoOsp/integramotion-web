@@ -16,7 +16,17 @@ export default function Layout({
     <>
       <ScrollToTop />
 
-      <a className="skip-link" href="#main">
+      {/* Con HashRouter, href="#main" se interpreta como
+          la ruta /main (404). Se enfoca el <main> sin
+          cambiar la URL. */}
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={event => {
+          event.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
         Saltar al contenido
       </a>
 

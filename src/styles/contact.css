@@ -1,0 +1,564 @@
+/* ======================================
+   INTEGRAMOTION · CONTACTO
+   Usa los tokens de theme.css.
+====================================== */
+
+.ct-page {
+  background: var(--v-bg);
+}
+
+.ct-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v-accent);
+}
+
+.ct-kicker::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--v-cyan);
+}
+
+/* ---------- Encabezado ---------- */
+
+.ct-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 9vw, 112px) 0 clamp(48px, 6vw, 72px);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(47, 107, 255, 0.35), transparent 45%),
+    var(--v-bg);
+}
+
+.ct-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  pointer-events: none;
+}
+
+.ct-hero .container {
+  position: relative;
+}
+
+.ct-hero h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(40px, 5.4vw, 68px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  color: #ffffff;
+  animation: v-rise 0.9s var(--v-ease) both;
+}
+
+.ct-hero .v-lead {
+  animation: v-rise 0.9s var(--v-ease) 0.08s both;
+}
+
+/* ---------- Distribución ---------- */
+
+.ct-main {
+  padding-bottom: clamp(80px, 10vw, 128px);
+}
+
+.ct-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+/* ---------- Formulario ---------- */
+
+.ct-form-card {
+  padding: clamp(24px, 3.6vw, 44px);
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-radius);
+  background: var(--v-card);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+  animation: v-rise 0.9s var(--v-ease) 0.16s both;
+}
+
+.ct-form-title {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ct-form-note {
+  margin: 8px 0 24px;
+  font-size: 14px;
+  color: var(--v-muted);
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ct-field--full {
+  grid-column: 1 / -1;
+}
+
+.ct-field > label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v-text);
+}
+
+.ct-optional {
+  font-weight: 400;
+  color: var(--v-dim);
+}
+
+.ct-field input[type='text'],
+.ct-field input[type='email'],
+.ct-field input[type='tel'],
+.ct-field select,
+.ct-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--v-line-2);
+  border-radius: 8px;
+  background: #0f1d31;
+  color: var(--v-text);
+  font: 400 16px/1.4 var(--v-font);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ct-field textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+  color: var(--v-dim);
+}
+
+.ct-field input:hover,
+.ct-field select:hover,
+.ct-field textarea:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+  outline: none;
+  border-color: var(--v-blue-2);
+  background: #11223a;
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.3);
+}
+
+.ct-field [aria-invalid='true'] {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.18);
+}
+
+.ct-select {
+  position: relative;
+}
+
+.ct-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.ct-select select option {
+  background: #0f1d31;
+  color: var(--v-text);
+}
+
+.ct-select svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--v-muted);
+  pointer-events: none;
+}
+
+.ct-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #ff8a8a;
+  animation: v-rise 0.3s ease both;
+}
+
+.ct-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ct-field__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ct-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--v-dim);
+}
+
+.ct-count--low {
+  color: var(--v-yellow);
+}
+
+/* Casilla de autorización */
+
+.ct-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v-muted);
+  cursor: pointer;
+}
+
+.ct-check input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--v-blue);
+  cursor: pointer;
+}
+
+.ct-check input[aria-invalid='true'] {
+  outline: 2px solid #ff6b6b;
+  outline-offset: 2px;
+}
+
+/* Campo trampa para robots */
+.ct-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ct-submit {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 28px;
+  font-size: 16px;
+}
+
+.ct-submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.ct-spin {
+  animation: ct-spin 0.9s linear infinite;
+}
+
+@keyframes ct-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Resumen de errores */
+
+.ct-summary {
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  border-left: 3px solid #ff6b6b;
+  border-radius: 8px;
+  background: rgba(255, 107, 107, 0.08);
+  outline: none;
+}
+
+.ct-summary--hidden {
+  display: none;
+}
+
+.ct-summary p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffb4b4;
+}
+
+.ct-summary ul {
+  margin: 10px 0 0;
+  padding-left: 26px;
+}
+
+.ct-summary li {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.ct-summary a {
+  color: var(--v-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ct-summary .ct-summary__alt {
+  margin-top: 8px;
+  font-weight: 400;
+  color: var(--v-text);
+}
+
+/* Confirmación */
+
+.ct-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 0;
+  animation: v-rise 0.6s var(--v-ease) both;
+}
+
+.ct-done svg {
+  color: var(--v-green);
+}
+
+.ct-done h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ct-done p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--v-muted);
+}
+
+.ct-done a {
+  color: var(--v-accent);
+}
+
+.ct-done .v-btn {
+  margin-top: 12px;
+}
+
+/* ---------- Columna lateral ---------- */
+
+.ct-side {
+  display: grid;
+  gap: 20px;
+}
+
+.ct-block {
+  padding: 26px 24px;
+  border: 1px solid var(--v-line);
+  border-radius: var(--v-radius);
+  background: var(--v-bg-2);
+}
+
+.ct-block h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ct-channels {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ct-channels li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.ct-channels svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--v-accent);
+}
+
+.ct-channels span {
+  display: block;
+  font-size: 12px;
+  color: var(--v-dim);
+}
+
+.ct-channels a,
+.ct-channels p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--v-text);
+  word-break: break-word;
+}
+
+.ct-channels a:hover {
+  color: var(--v-accent);
+}
+
+.ct-steps {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ct-step;
+}
+
+.ct-steps li {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: ct-step;
+}
+
+.ct-steps li::before {
+  content: counter(ct-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(47, 107, 255, 0.18);
+  border: 1px solid var(--v-blue);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ct-steps strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v-text);
+}
+
+.ct-steps span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v-muted);
+}
+
+.ct-faq {
+  display: grid;
+  margin-bottom: 18px;
+}
+
+.ct-faq details {
+  border-top: 1px solid var(--v-line);
+}
+
+.ct-faq details:last-child {
+  border-bottom: 1px solid var(--v-line);
+}
+
+.ct-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v-text);
+  cursor: pointer;
+}
+
+.ct-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ct-faq summary svg {
+  flex-shrink: 0;
+  color: var(--v-muted);
+  transition: transform 0.3s var(--v-ease);
+}
+
+.ct-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.ct-faq details p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .ct-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-hero h1,
+  .ct-hero .v-lead,
+  .ct-form-card,
+  .ct-error,
+  .ct-done,
+  .ct-spin {
+    animation: none;
+  }
+}

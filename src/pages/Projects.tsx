@@ -64,7 +64,7 @@ export default function Projects() {
         <div className="container">
 
           <span className="projects-eyebrow">
-            PORTAFOLIO TÉCNICO
+            Portafolio técnico
           </span>
 
           <h1>

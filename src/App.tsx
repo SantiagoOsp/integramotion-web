@@ -13,6 +13,9 @@ import About from './pages/About';
 
 import Technologies from './pages/Technologies';
 
+import ServicesPage from './pages/ServicesPage';
+import Contact from './pages/Contact';
+
 export default function App() {
   return (
     <Layout>
@@ -26,12 +29,7 @@ export default function App() {
 
         <Route
           path="/servicios"
-          element={
-            <Placeholder
-              title="Nuestros servicios"
-              description="Soluciones de ingeniería, automatización e integración industrial."
-            />
-          }
+          element={<ServicesPage />}
         />
 
         <Route
@@ -51,12 +49,7 @@ export default function App() {
 
         <Route
           path="/contacto"
-          element={
-            <Placeholder
-              title="Contacto"
-              description="Conversemos sobre tus necesidades de ingeniería."
-            />
-          }
+          element={<Contact />}
         />
 
         <Route

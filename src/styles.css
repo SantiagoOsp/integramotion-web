@@ -1792,3 +1792,12 @@
     transition: none;
   }
 }
+
+/* Navegación activa en el menú móvil */
+
+.mobile-nav .mobile-link--active {
+  color: #0b2d5b;
+  font-weight: 700;
+  border-left: 3px solid #00bcd4;
+  padding-left: 12px;
+}

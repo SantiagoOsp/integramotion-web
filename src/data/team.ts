@@ -5,6 +5,8 @@ export interface TeamMember {
   position: string;
   role: string;
   description: string;
+  /* Qué lidera en el proyecto de la quesería (README de IntegraMotion) */
+  projectFocus?: string;
   photo?: string;
 }
 
@@ -19,6 +21,8 @@ export const team: TeamMember[] = [
       'IntegraMotion, promoviendo una ejecución eficiente ' +
       'de los proyectos de ingeniería y el aprovechamiento ' +
       'de los recursos.',
+    projectFocus:
+      'Simulación en Tecnomatix Plant Simulation y diseño del layout de la planta.',
     photo: `${import.meta.env.BASE_URL}team/yesid-ojeda.webp`
   },
   {
@@ -31,6 +35,8 @@ export const team: TeamMember[] = [
       'liderando la selección, el diseño y la integración ' +
       'de soluciones de automatización, control industrial ' +
       'y tecnologías de ingeniería.',
+    projectFocus:
+      'Modelos ISA-88 e ISA-95, transformación digital y edición del proyecto.',
     photo: `${import.meta.env.BASE_URL}team/marco-morales.webp`
   },
   {
@@ -43,6 +49,8 @@ export const team: TeamMember[] = [
       'industriales mediante la integración OT/IT, ' +
       'el aprovechamiento de datos y el desarrollo ' +
       'de operaciones inteligentes y conectadas.',
+    projectFocus:
+      'Identidad empresarial y transformación digital.',
     photo: `${import.meta.env.BASE_URL}team/juan-moreno.webp`
   },
   {
@@ -54,6 +62,8 @@ export const team: TeamMember[] = [
       'Gestiona la planificación financiera, la evaluación ' +
       'económica de proyectos y la asignación estratégica ' +
       'de recursos para apoyar el crecimiento de IntegraMotion.',
+    projectFocus:
+      'Gestión, administración y modelo financiero de la oferta.',
     photo: `${import.meta.env.BASE_URL}team/dixon-cuesta.webp`
   },
   {
@@ -66,6 +76,8 @@ export const team: TeamMember[] = [
       'oportunidades de negocio y conecta las necesidades ' +
       'industriales de los clientes con soluciones ' +
       'de ingeniería y tecnología.',
+    projectFocus:
+      'EDT del proyecto y estructuración de la información.',
     photo: `${import.meta.env.BASE_URL}team/carlos-guzman.webp`
   },
   {
@@ -78,6 +90,8 @@ export const team: TeamMember[] = [
       'articula las diferentes áreas de la organización ' +
       'e impulsa el desarrollo de soluciones innovadoras ' +
       'de ingeniería y automatización.',
+    projectFocus:
+      'Identidad empresarial y transformación digital.',
     photo: `${import.meta.env.BASE_URL}team/santiago-ospina.webp`
   }
 ];
